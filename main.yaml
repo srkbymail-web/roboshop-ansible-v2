@@ -1,5 +1,5 @@
 - name: configure {{ component }}
   hosts: "{{ component }}"
   become: yes
-  roles: #by default it checks in roles folder in current directory
+  roles: 
   - "{{ component }}"
