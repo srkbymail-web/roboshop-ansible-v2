@@ -7,8 +7,14 @@
   include_role:
     name: common
     tasks_from: nodejs
-    
-        
+
+- name: systemd setup
+  include_role:
+    name: common
+    tasks_from: systemd-setup   
+
+     
+
 # - name: disable default nodejs
 #   command: dnf module disable nodejs -y
 
@@ -29,33 +35,34 @@
 #     src: catalogue.service.j2
 #     dest: /etc/systemd/system/catalogue.service   
       
-# - name: copy mongo repo
-#   copy:
-#     src: mongo.repo
-#     dest: /etc/yum.repos.d/mongo.repo
+- name: copy mongo repo
+  copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
 
-# - name: install mongodb client
-#   dnf:
-#     name: mongodb-mongosh
-#     state: present  
-# - name: check products loaded or not
-#   command: mongosh --host "{{ mongoDB_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
-#   register: product_count
+- name: install mongodb client
+  dnf:
+    name: mongodb-mongosh
+    state: present 
 
-# - name: print product_count
-#   debug:
-#     msg: "{{ product_count }}"   
+- name: check products loaded or not
+  command: mongosh --host "{{ mongoDB_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+  register: product_count
 
-# - name: load the products
-#   shell: mongosh --host "{{ mongoDB_host }}" < /app/db/master-data.js
-#   when: product_count.stdout | int == 0    
+- name: print product_count
+  debug:
+    msg: "{{ product_count }}"   
 
-# - name: daemon reload
-#   systemd_service:
-#     daemon_reload: true
+- name: load the products
+  shell: mongosh --host "{{ mongoDB_host }}" < /app/db/master-data.js
+  when: product_count.stdout | int == 0    
 
-# - name: start and enable catalogue
-#   service:
-#     name: catalogue
-#     state: restarted
-#     enabled: yes
+- name: daemon reload
+  systemd_service:
+    daemon_reload: true
+
+- name: start and enable catalogue
+  service:
+    name: catalogue
+    state: restarted
+    enabled: yes
