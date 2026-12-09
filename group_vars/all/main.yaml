@@ -5,3 +5,14 @@ rabbitmq_user: "{{vault_rabbitmq_user}}"
 rabbitmq_password: "{{vault_rabbitmq_password}}"
 # ansible_user: ec2-user
 # ansible_password: DevOps321
+
+mongoDB_host: mongoDB.daws93s.store
+Redis_host: Redis.daws93s.store
+mysql_host: mysql.daws93s.store
+RabbitMQ_host: RabbitMQ.daws93s.store
+catalogue_host: catalogue.daws93s.store
+user_host: user.daws93s.store
+cart_host: cart.daws93s.store
+shipping_host: shipping.daws93s.store
+payment_host: payment.daws93s.store
+frontend_host: frontend.daws93s.store
